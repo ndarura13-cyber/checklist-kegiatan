@@ -2,7 +2,7 @@
 // KONFIGURASI URL GOOGLE APPS SCRIPT
 // Ganti teks di bawah ini dengan Web App URL dari hasil Deploy Apps Script Anda
 // =========================================================================
-const SCRIPT_URL = 'PASTE_URL_WEB_APP_ANDA_DI_SINI';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_jHytOeTffg5REaM6voJVw74bRYoj_UpBJS_fJGhXal4DUuv-p3szEFJn0jEsrFrw/exec';
 
 // STATE APLIKASI
 let allTasks = [];
