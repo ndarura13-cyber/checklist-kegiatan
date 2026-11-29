@@ -1,0 +1,705 @@
+/* =========================================================================
+   NEO-BRUTALISM THEME - CHECKLIST KEGIATAN TIM
+   ========================================================================= */
+:root {
+  --bg-cream: #F4F2EC;
+  --black: #111111;
+  --white: #FFFFFF;
+  --mint: #B9F6CA;
+  --neon-green: #00E676;
+  --yellow: #FFE600;
+  --orange: #FF9100;
+  --blue: #80D8FF;
+  --coral: #FF5252;
+  --border: 3px solid var(--black);
+  --shadow: 4px 4px 0px var(--black);
+  --shadow-sm: 2px 2px 0px var(--black);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--black);
+  padding-bottom: 92px;
+}
+
+.app-wrapper {
+  max-width: 540px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--bg-cream);
+  border-left: var(--border);
+  border-right: var(--border);
+}
+
+@media (max-width: 540px) {
+  .app-wrapper {
+    border-left: none;
+    border-right: none;
+  }
+}
+
+/* ZONA 1: HEADER HIJAU MUDA */
+.top-header {
+  background-color: var(--mint);
+  border-bottom: var(--border);
+  padding: 16px;
+}
+
+.event-title-box {
+  background-color: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 10px 12px;
+}
+
+.label-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.title-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-input-row input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px dashed var(--black);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--black);
+  background: transparent;
+  padding: 4px 0;
+  outline: none;
+}
+
+.title-input-row input:focus {
+  border-bottom: 2px solid var(--black);
+  background-color: #FFFDE7;
+}
+
+.btn-icon-only {
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  box-shadow: var(--shadow-sm);
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--black);
+}
+
+.btn-icon-only:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* MAIN CONTAINER */
+.main-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* TOOLBAR PETUGAS & TOMBOL TAMBAH */
+.toolbar-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.pic-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 8px 10px;
+}
+
+.pic-box label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pic-box input {
+  width: 100%;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  outline: none;
+  background: transparent;
+}
+
+/* BUTTONS */
+.btn-brutal {
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--black);
+  transition: transform 0.08s ease;
+}
+
+.btn-brutal:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px var(--black);
+}
+
+.btn-brutal:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-white { background-color: var(--white); }
+.btn-yellow { background-color: var(--yellow); }
+.btn-orange { background-color: var(--orange); }
+.btn-mint { background-color: var(--mint); }
+.btn-danger { background-color: var(--coral); color: var(--white); }
+.full-width { width: 100%; }
+
+/* ZONA 2: STATUS CARD & PROGRESS */
+.status-card {
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mode-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mode-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.brutal-switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+}
+
+.brutal-switch.small {
+  width: 44px;
+  height: 24px;
+}
+
+.brutal-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--bg-cream);
+  border: 2px solid var(--black);
+  transition: 0.2s;
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--black);
+  transition: 0.2s;
+}
+
+.brutal-switch.small .slider::before {
+  height: 14px;
+  width: 14px;
+}
+
+.brutal-switch input:checked + .slider {
+  background-color: var(--mint);
+}
+
+.brutal-switch input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+.brutal-switch.small input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+.progress-wrapper {
+  position: relative;
+  width: 100%;
+  height: 34px;
+  background-color: var(--bg-cream);
+  border: var(--border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background-color: var(--neon-green);
+  border-right: 2px solid var(--black);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  position: relative;
+  z-index: 2;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* ZONA 3: FILTER TABS */
+.filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fase-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.tab-btn {
+  background: var(--white);
+  border: 2px solid var(--black);
+  box-shadow: var(--shadow-sm);
+  padding: 8px 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--black);
+  color: var(--white);
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.sub-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sync-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--white);
+  border: 2px solid var(--black);
+  padding: 4px 8px;
+}
+
+.sync-badge.ready {
+  background: var(--mint);
+}
+
+.incomplete-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ZONA 4: GRUP FASE & KARTU PEKERJAAN */
+.fase-group {
+  margin-bottom: 18px;
+}
+
+.fase-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--black);
+  color: var(--white);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.fase-group-header h2 {
+  font-size: 0.92rem;
+  letter-spacing: 0.5px;
+}
+
+.btn-add-fase {
+  background: var(--yellow);
+  color: var(--black);
+  border: 2px solid var(--white);
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sub-bagian-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 12px 0 8px;
+  padding-left: 6px;
+  border-left: 4px solid var(--black);
+}
+
+.task-card {
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-card.status-proses {
+  background-color: var(--blue);
+}
+
+.task-card.status-selesai {
+  background-color: var(--mint);
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.task-info {
+  flex: 1;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border: 2px solid var(--black);
+  text-transform: uppercase;
+}
+
+.badge-nopic { background: var(--coral); color: var(--white); }
+.badge-opsional { background: var(--white); color: var(--black); }
+.badge-nonrutin { background: var(--yellow); color: var(--black); }
+.badge-tambahan { background: var(--orange); color: var(--black); }
+
+.task-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.task-card.status-selesai .task-title {
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
+.task-pic-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.task-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.btn-undo {
+  background: var(--white);
+  border: 2px solid var(--black);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  cursor: pointer;
+}
+
+/* ZONA 5 & STICKY BOTTOM BAR */
+.danger-zone {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--black);
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 540px;
+  background: var(--bg-cream);
+  border-top: var(--border);
+  border-left: var(--border);
+  border-right: var(--border);
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  z-index: 50;
+}
+
+@media (max-width: 540px) {
+  .bottom-bar {
+    border-left: none;
+    border-right: none;
+  }
+}
+
+/* MODALS & TOAST */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal-box {
+  background: var(--bg-cream);
+  border: var(--border);
+  box-shadow: 6px 6px 0px var(--black);
+  width: 100%;
+  max-width: 420px;
+  padding: 16px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.modal-header-danger {
+  background: var(--coral);
+  color: var(--white);
+}
+
+.btn-close-modal {
+  background: var(--white);
+  border: 2px solid var(--black);
+  padding: 4px 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.modal-desc {
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.brutal-input {
+  width: 100%;
+  background: var(--white);
+  border: var(--border);
+  padding: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+.toast-box {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--black);
+  color: var(--yellow);
+  border: 2px solid var(--yellow);
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  z-index: 200;
+  box-shadow: var(--shadow);
+}
+
+/* =========================================================================
+   PRINT A4 REPORT STYLING (@media print)
+   ========================================================================= */
+.print-only {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #FFFFFF;
+    padding: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    width: 100%;
+    color: #000000;
+  }
+
+  .pdf-header {
+    background-color: #B9F6CA !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    border: 3px solid #000000;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .pdf-header h1 {
+    font-size: 18pt;
+    margin-bottom: 4px;
+  }
+
+  .pdf-header p {
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+
+  .pdf-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .pdf-stat-box {
+    border: 2px solid #000000;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .pdf-stat-box .stat-title {
+    display: block;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+
+  .pdf-stat-box strong {
+    font-size: 12pt;
+  }
+
+  .pdf-fase-block {
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+
+  .pdf-fase-title {
+    background: #111111 !important;
+    color: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 6px 10px;
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+
+  .pdf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+
+  .pdf-table th,
+  .pdf-table td {
+    border: 1.5px solid #000000;
+    padding: 6px 8px;
+    text-align: left;
+  }
+
+  .pdf-table th {
+    background-color: #F4F2EC !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .pdf-footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    page-break-inside: avoid;
+  }
+
+  .sign-box {
+    border: 2px solid #000000;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+
+  .sign-space {
+    height: 48px;
+  }
+}
