@@ -556,6 +556,17 @@ body {
   display: none !important;
 }
 
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .modal-box {
   background: var(--bg-warm);
   border: var(--border-thin);
@@ -564,6 +575,7 @@ body {
   width: 100%;
   max-width: 420px;
   padding: 18px;
+  animation: modalPopIn 0.18s ease-out;
 }
 
 .modal-header {
@@ -577,6 +589,10 @@ body {
   margin-bottom: 14px;
 }
 
+.modal-header-sage {
+  background: var(--sage);
+}
+
 .modal-header-danger {
   background: var(--terracotta);
 }
@@ -584,6 +600,9 @@ body {
 .modal-header h3 {
   font-size: 0.92rem;
   font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .btn-close-modal {
@@ -622,6 +641,11 @@ body {
   color: var(--ink);
   margin-bottom: 12px;
   outline: none;
+}
+
+.soft-input:focus {
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px var(--sage);
 }
 
 .toast-box {
