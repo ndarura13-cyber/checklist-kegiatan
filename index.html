@@ -161,6 +161,29 @@
     </div>
   </div>
 
+  <!-- MODAL 3: IDENTITAS PETUGAS (PENGGANTI PROMPT STANDAR BROWSER) -->
+  <div id="modalPicPrompt" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <div class="modal-header modal-header-sage">
+        <h3><i class="fa-solid fa-id-badge fa-bounce"></i> IDENTITAS PETUGAS</h3>
+        <button type="button" class="btn-close-modal" data-close="modalPicPrompt">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="modal-desc">
+        Isi nama panggilan Anda sekali saja agar otomatis tercatat sebagai penanggung jawab (PIC) pada tugas yang Anda ambil.
+      </p>
+      <form id="formPicPrompt">
+        <label class="field-label" for="inputModalPicName">NAMA ANDA</label>
+        <input type="text" id="inputModalPicName" class="soft-input" placeholder="Misal: Ndaru / Budi" autocomplete="off" required>
+
+        <button type="submit" class="btn-soft btn-sage full-width">
+          <i class="fa-solid fa-check"></i> SIMPAN & LANJUTKAN TUGAS
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- NOTIFIKASI TOAST -->
   <div id="toastBox" class="toast-box hidden no-print"></div>
 
