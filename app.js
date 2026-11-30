@@ -9,6 +9,7 @@ let allTasks = [];
 let activeFase = 'ALL';
 let isModeRutin = true;        // Default: Acara Rutin
 let statusFilter = 'ALL';      // 'ALL' | 'BELUM' | 'SELESAI'
+let pendingTaskAction = null;  // Menyimpan aksi tugas tertunda saat pop-up nama muncul
 
 // DOM ELEMENTS
 const inputNamaKegiatan = document.getElementById('inputNamaKegiatan');
@@ -85,10 +86,17 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('formReset').addEventListener('submit', handleResetChecklist);
 
+  // Event Modal Identitas Petugas (Pengganti prompt standar browser)
+  document.getElementById('formPicPrompt').addEventListener('submit', handlePicPromptSubmit);
+
   // Tutup Modal
   document.querySelectorAll('.btn-close-modal').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.getElementById(btn.dataset.close).classList.add('hidden');
+      const targetModal = btn.dataset.close;
+      document.getElementById(targetModal).classList.add('hidden');
+      if (targetModal === 'modalPicPrompt') {
+        pendingTaskAction = null;
+      }
     });
   });
 
@@ -161,7 +169,7 @@ function renderTasks() {
     const groupDiv = document.createElement('div');
     groupDiv.className = 'fase-group';
 
-    // Header Fase Bersih (Tanpa tombol tambah per fase)
+    // Header Fase Bersih
     const headerDiv = document.createElement('div');
     headerDiv.className = 'fase-group-header';
     headerDiv.innerHTML = `<h2>${faseName.toUpperCase()}</h2>`;
@@ -268,12 +276,14 @@ function createTaskCard(task) {
 async function changeTaskStatus(taskId, newStatus) {
   let picName = inputNamaPetugas.value.trim();
 
+  // Jika nama petugas belum diisi, buka pop-up custom Soft Brutalism
   if (newStatus !== 'Belum' && !picName) {
-    picName = prompt('Masukkan nama Anda terlebih dahulu sebelum mengambil tugas:');
-    if (!picName || picName.trim() === '') return;
-    picName = picName.trim();
-    inputNamaPetugas.value = picName;
-    localStorage.setItem('checklist_pic_name', picName);
+    pendingTaskAction = { taskId, newStatus };
+    const modalInput = document.getElementById('inputModalPicName');
+    modalInput.value = '';
+    document.getElementById('modalPicPrompt').classList.remove('hidden');
+    setTimeout(() => modalInput.focus(), 80);
+    return;
   }
 
   const finalPic = newStatus === 'Belum' ? '' : picName;
@@ -304,6 +314,24 @@ async function changeTaskStatus(taskId, newStatus) {
     showToast('Gagal menyimpan perubahan ke server');
   } finally {
     setSyncState(false);
+  }
+}
+
+// SUBMIT MODAL IDENTITAS PETUGAS & LANJUTKAN AKSI TERTUNDA
+function handlePicPromptSubmit(e) {
+  e.preventDefault();
+  const modalInput = document.getElementById('inputModalPicName');
+  const enteredName = modalInput.value.trim();
+  if (!enteredName) return;
+
+  inputNamaPetugas.value = enteredName;
+  localStorage.setItem('checklist_pic_name', enteredName);
+  document.getElementById('modalPicPrompt').classList.add('hidden');
+
+  if (pendingTaskAction) {
+    const { taskId, newStatus } = pendingTaskAction;
+    pendingTaskAction = null;
+    changeTaskStatus(taskId, newStatus);
   }
 }
 
@@ -397,7 +425,7 @@ async function handleResetChecklist(e) {
       showToast(result.message);
       await fetchTasks(false);
     } else {
-      alert(result.message);
+      showToast(result.message);
     }
   } catch (err) {
     console.error(err);
