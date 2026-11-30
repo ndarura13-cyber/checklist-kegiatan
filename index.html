@@ -33,8 +33,8 @@
       <!-- IDENTITAS PETUGAS & TOMBOL TAMBAH TUNGGAL -->
       <section class="toolbar-row">
         <div class="pic-box">
-          <label for="inputNamaPetugas"><i class="fa-solid fa-user-tag"></i> PETUGAS:</label>
-          <input type="text" id="inputNamaPetugas" placeholder="Ketik nama Anda...">
+          <label for="inputNamaPetugas"><i class="fa-solid fa-user-tag"></i> PIC: </label>
+          <input type="text" id="inputNamaPetugas" placeholder="Nama Lengkap">
         </div>
         <button type="button" id="btnOpenAddGlobal" class="btn-soft btn-sage">
           <i class="fa-solid fa-plus fa-beat"></i> TUGAS
@@ -44,7 +44,7 @@
       <!-- ZONA 2: SAKELAR MODE (DEFAULT ACARA RUTIN) & PROGRESS BAR -->
       <section class="status-card">
         <div class="mode-switch-row">
-          <span class="mode-label" id="labelAcaraBesar">ACARA BESAR</span>
+          <span class="mode-label" id="labelAcaraBesar">EVENT</span>
           <label class="soft-switch" aria-label="Mode Acara Rutin">
             <input type="checkbox" id="toggleModeRutin" checked>
             <span class="slider"></span>
@@ -165,17 +165,17 @@
   <div id="modalPicPrompt" class="modal-backdrop hidden no-print">
     <div class="modal-box">
       <div class="modal-header modal-header-sage">
-        <h3><i class="fa-solid fa-id-badge fa-bounce"></i> IDENTITAS PETUGAS</h3>
+        <h3><i class="fa-solid fa-id-badge fa-bounce"></i> ISI NAMA DULU YA</h3>
         <button type="button" class="btn-close-modal" data-close="modalPicPrompt">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
       <p class="modal-desc">
-        Isi nama panggilan Anda sekali saja agar otomatis tercatat sebagai penanggung jawab (PIC) pada tugas yang Anda ambil.
+        Isi nama (Lengkap) Anda sekali saja agar otomatis tercatat sebagai penanggung jawab (PIC) pada tugas yang Anda ambil.
       </p>
       <form id="formPicPrompt">
         <label class="field-label" for="inputModalPicName">NAMA ANDA</label>
-        <input type="text" id="inputModalPicName" class="soft-input" placeholder="Misal: Ndaru / Budi" autocomplete="off" required>
+        <input type="text" id="inputModalPicName" class="soft-input" placeholder="Misal: Kylian Wantuk / Firga Writz" autocomplete="off" required>
 
         <button type="submit" class="btn-soft btn-sage full-width">
           <i class="fa-solid fa-check"></i> SIMPAN & LANJUTKAN TUGAS
