@@ -6,7 +6,7 @@
   <title>Checklist Kegiatan Tim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -15,14 +15,14 @@
   <!-- LAYAR APLIKASI UTAMA (HIDDEN SAAT PRINT PDF) -->
   <div class="app-wrapper no-print">
     
-    <!-- ZONA 1: HEADER HIJAU MUDA & JUDUL EDITABLE -->
+    <!-- ZONA 1: HEADER SOFT SAGE & JUDUL EDITABLE -->
     <header class="top-header">
       <div class="event-title-box">
         <span class="label-tag"><i class="fa-solid fa-calendar-check fa-beat-fade"></i> NAMA KEGIATAN</span>
         <div class="title-input-row">
           <input type="text" id="inputNamaKegiatan" value="Memuat kegiatan..." aria-label="Nama Kegiatan">
           <button type="button" id="btnSaveTitle" class="btn-icon-only" title="Simpan Nama Kegiatan">
-            <i class="fa-solid fa-pen-to-square"></i>
+            <i class="fa-solid fa-floppy-disk"></i>
           </button>
         </div>
       </div>
@@ -30,26 +30,26 @@
 
     <main class="main-container">
       
-      <!-- IDENTITAS PETUGAS & TOMBOL TAMBAH -->
+      <!-- IDENTITAS PETUGAS & TOMBOL TAMBAH TUNGGAL -->
       <section class="toolbar-row">
         <div class="pic-box">
           <label for="inputNamaPetugas"><i class="fa-solid fa-user-tag"></i> PETUGAS:</label>
           <input type="text" id="inputNamaPetugas" placeholder="Ketik nama Anda...">
         </div>
-        <button type="button" id="btnOpenAddGlobal" class="btn-brutal btn-white">
+        <button type="button" id="btnOpenAddGlobal" class="btn-soft btn-sage">
           <i class="fa-solid fa-plus fa-beat"></i> TUGAS
         </button>
       </section>
 
-      <!-- ZONA 2: SAKELAR MODE & PROGRESS BAR -->
+      <!-- ZONA 2: SAKELAR MODE (DEFAULT ACARA RUTIN) & PROGRESS BAR -->
       <section class="status-card">
         <div class="mode-switch-row">
           <span class="mode-label" id="labelAcaraBesar">ACARA BESAR</span>
-          <label class="brutal-switch" aria-label="Mode Acara Rutin">
-            <input type="checkbox" id="toggleModeRutin">
+          <label class="soft-switch" aria-label="Mode Acara Rutin">
+            <input type="checkbox" id="toggleModeRutin" checked>
             <span class="slider"></span>
           </label>
-          <span class="mode-label" id="labelAcaraRutin">ACARA RUTIN</span>
+          <span class="mode-label active-mode" id="labelAcaraRutin">ACARA RUTIN</span>
         </div>
 
         <div class="progress-wrapper">
@@ -58,7 +58,7 @@
         </div>
       </section>
 
-      <!-- ZONA 3: TAB FILTER FASE & FILTER BELUM -->
+      <!-- ZONA 3: TAB FILTER FASE & FILTER STATUS (SEMUA / BELUM / SELESAI) -->
       <section class="filter-section">
         <div class="fase-tabs" role="tablist">
           <button type="button" class="tab-btn active" data-fase="ALL">SEMUA</button>
@@ -71,13 +71,11 @@
           <span id="syncIndicator" class="sync-badge">
             <i class="fa-solid fa-rotate fa-spin"></i> SINKRONISASI...
           </span>
-          <label class="incomplete-toggle">
-            <span>HANYA YANG BELUM</span>
-            <span class="brutal-switch small">
-              <input type="checkbox" id="toggleHanyaBelum">
-              <span class="slider"></span>
-            </span>
-          </label>
+          <div class="status-filter-pills" role="group" aria-label="Filter Status Tugas">
+            <button type="button" class="pill-btn active" data-status-filter="ALL">SEMUA</button>
+            <button type="button" class="pill-btn" data-status-filter="BELUM">BELUM</button>
+            <button type="button" class="pill-btn" data-status-filter="SELESAI">SELESAI</button>
+          </div>
         </div>
       </section>
 
@@ -88,7 +86,7 @@
 
       <!-- ZONA 5: UTILITAS RESET KEGIATAN -->
       <section class="danger-zone">
-        <button type="button" id="btnOpenReset" class="btn-brutal btn-danger full-width">
+        <button type="button" id="btnOpenReset" class="btn-soft btn-terracotta full-width">
           <i class="fa-solid fa-rotate-left fa-shake"></i> RESET KEGIATAN BARU
         </button>
       </section>
@@ -97,10 +95,10 @@
 
     <!-- STICKY BOTTOM BAR -->
     <footer class="bottom-bar">
-      <button type="button" id="btnRefresh" class="btn-brutal btn-white">
+      <button type="button" id="btnRefresh" class="btn-soft btn-sand">
         <i id="iconRefresh" class="fa-solid fa-arrows-rotate"></i> REFRESH DATA
       </button>
-      <button type="button" id="btnExportPdf" class="btn-brutal btn-yellow">
+      <button type="button" id="btnExportPdf" class="btn-soft btn-ochre">
         <i class="fa-solid fa-file-pdf fa-bounce"></i> EXPORT PDF
       </button>
     </footer>
@@ -118,19 +116,19 @@
       </div>
       <form id="formAddTask">
         <label class="field-label">FASE KEGIATAN</label>
-        <select id="selectFaseBaru" class="brutal-input" required>
+        <select id="selectFaseBaru" class="soft-input" required>
           <option value="1. Pra-Acara">1. Pra-Acara</option>
           <option value="2. Acara">2. Acara</option>
           <option value="3. Pasca-Acara">3. Pasca-Acara</option>
         </select>
 
         <label class="field-label">SUB-BAGIAN / KATEGORI</label>
-        <input type="text" id="inputSubBagianBaru" class="brutal-input" placeholder="Misal: Logistik / Teknis" value="Tugas Tambahan" required>
+        <input type="text" id="inputSubBagianBaru" class="soft-input" placeholder="Misal: Logistik / Teknis" value="Tugas Tambahan" required>
 
         <label class="field-label">NAMA JOBDESK / PEKERJAAN</label>
-        <input type="text" id="inputJobdeskBaru" class="brutal-input" placeholder="Contoh: Beli baterai mic cadangan" required>
+        <input type="text" id="inputJobdeskBaru" class="soft-input" placeholder="Contoh: Beli baterai mic cadangan" required>
 
-        <button type="submit" id="btnSubmitAdd" class="btn-brutal btn-mint full-width">
+        <button type="submit" id="btnSubmitAdd" class="btn-soft btn-sage full-width">
           <i class="fa-solid fa-floppy-disk"></i> SIMPAN KE DAFTAR
         </button>
       </form>
@@ -151,12 +149,12 @@
       </p>
       <form id="formReset">
         <label class="field-label">NAMA KEGIATAN BARU (OPSIONAL)</label>
-        <input type="text" id="inputNamaKegiatanBaru" class="brutal-input" placeholder="Kosongkan jika tetap">
+        <input type="text" id="inputNamaKegiatanBaru" class="soft-input" placeholder="Kosongkan jika tetap">
 
         <label class="field-label">KATA KUNCI / PIN KOORDINATOR</label>
-        <input type="password" id="inputResetPin" class="brutal-input" placeholder="Masukkan kata kunci..." required>
+        <input type="password" id="inputResetPin" class="soft-input" placeholder="Masukkan kata kunci..." required>
 
-        <button type="submit" id="btnSubmitReset" class="btn-brutal btn-danger full-width">
+        <button type="submit" id="btnSubmitReset" class="btn-soft btn-terracotta full-width">
           <i class="fa-solid fa-trash-arrow-up"></i> KONFIRMASI RESET
         </button>
       </form>
