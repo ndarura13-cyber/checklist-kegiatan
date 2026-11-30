@@ -7,15 +7,16 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw_jHytOeTffg5REaM6v
 // STATE APLIKASI
 let allTasks = [];
 let activeFase = 'ALL';
-let isModeRutin = false;
-let onlyIncomplete = false;
+let isModeRutin = true;        // Default: Acara Rutin
+let statusFilter = 'ALL';      // 'ALL' | 'BELUM' | 'SELESAI'
 
 // DOM ELEMENTS
 const inputNamaKegiatan = document.getElementById('inputNamaKegiatan');
 const btnSaveTitle = document.getElementById('btnSaveTitle');
 const inputNamaPetugas = document.getElementById('inputNamaPetugas');
 const toggleModeRutin = document.getElementById('toggleModeRutin');
-const toggleHanyaBelum = document.getElementById('toggleHanyaBelum');
+const labelAcaraBesar = document.getElementById('labelAcaraBesar');
+const labelAcaraRutin = document.getElementById('labelAcaraRutin');
 const progressFill = document.getElementById('progressFill');
 const progressText = document.getElementById('progressText');
 const taskListContainer = document.getElementById('taskListContainer');
@@ -26,6 +27,10 @@ const btnExportPdf = document.getElementById('btnExportPdf');
 
 // INISIALISASI AWAL
 document.addEventListener('DOMContentLoaded', () => {
+  // Set default toggle Acara Rutin
+  toggleModeRutin.checked = true;
+  updateModeLabels();
+
   // Muat nama petugas dari localStorage HP
   const savedPic = localStorage.getItem('checklist_pic_name');
   if (savedPic) {
@@ -46,14 +51,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Event Toggle Mode Rutin & Hanya Yang Belum
-  toggleModeRutin.addEventListener('change', () => {
-    isModeRutin = toggleModeRutin.checked;
-    renderTasks();
+  // Event Filter Status (Semua / Belum / Selesai)
+  document.querySelectorAll('.pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      statusFilter = btn.dataset.statusFilter;
+      renderTasks();
+    });
   });
 
-  toggleHanyaBelum.addEventListener('change', () => {
-    onlyIncomplete = toggleHanyaBelum.checked;
+  // Event Toggle Mode Rutin vs Besar
+  toggleModeRutin.addEventListener('change', () => {
+    isModeRutin = toggleModeRutin.checked;
+    updateModeLabels();
     renderTasks();
   });
 
@@ -64,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   btnRefresh.addEventListener('click', () => fetchTasks(true));
   btnExportPdf.addEventListener('click', prepareAndPrintPdf);
 
-  // Event Modal Tambah Tugas
+  // Event Modal Tambah Tugas (Satu tombol di atas)
   document.getElementById('btnOpenAddGlobal').addEventListener('click', () => openAddModal('1. Pra-Acara'));
   document.getElementById('formAddTask').addEventListener('submit', handleAddTask);
 
@@ -85,6 +96,16 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchTasks(false);
 });
 
+function updateModeLabels() {
+  if (isModeRutin) {
+    labelAcaraRutin.classList.add('active-mode');
+    labelAcaraBesar.classList.remove('active-mode');
+  } else {
+    labelAcaraBesar.classList.add('active-mode');
+    labelAcaraRutin.classList.remove('active-mode');
+  }
+}
+
 // AMBIL DATA DARI GOOGLE SHEETS
 async function fetchTasks(showManualToast = false) {
   setSyncState(true);
@@ -93,7 +114,7 @@ async function fetchTasks(showManualToast = false) {
     const data = await res.json();
     if (data.status === 'ok') {
       allTasks = data.tasks;
-      inputNamaKegiatan.value = data.namaKegiatan || 'Kegiatan Tim';
+      inputNamaKegiatan.value = data.namaKegiatan || 'Kajian Rutin Bulanan';
       renderTasks();
       if (showManualToast) showToast('Data terbaru berhasil dimuat');
     }
@@ -121,10 +142,11 @@ function renderTasks() {
   progressFill.style.width = `${percent}%`;
   progressText.textContent = `${doneCount} / ${totalCount} SELESAI (${percent}%)`;
 
-  // Filter berdasarkan tab fase & toggle belum selesai
+  // Filter berdasarkan tab fase & filter status (ALL / BELUM / SELESAI)
   const displayedTasks = relevantTasks.filter(t => {
     if (activeFase !== 'ALL' && t.fase !== activeFase) return false;
-    if (onlyIncomplete && t.status === 'Selesai') return false;
+    if (statusFilter === 'BELUM' && t.status === 'Selesai') return false;
+    if (statusFilter === 'SELESAI' && t.status !== 'Selesai') return false;
     return true;
   });
 
@@ -139,22 +161,18 @@ function renderTasks() {
     const groupDiv = document.createElement('div');
     groupDiv.className = 'fase-group';
 
-    // Header Fase + Tombol Tambah Per Fase
+    // Header Fase Bersih (Tanpa tombol tambah per fase)
     const headerDiv = document.createElement('div');
     headerDiv.className = 'fase-group-header';
-    headerDiv.innerHTML = `
-      <h2>${faseName.toUpperCase()}</h2>
-      <button type="button" class="btn-add-fase" onclick="openAddModal('${faseName}')">
-        <i class="fa-solid fa-plus"></i> TUGAS FASE INI
-      </button>
-    `;
+    headerDiv.innerHTML = `<h2>${faseName.toUpperCase()}</h2>`;
     groupDiv.appendChild(headerDiv);
 
     if (tasksInFase.length === 0) {
       const emptyP = document.createElement('p');
-      emptyP.style.fontSize = '0.82rem';
-      emptyP.style.padding = '8px';
-      emptyP.textContent = 'Tidak ada daftar tugas pada tampilan filter ini.';
+      emptyP.style.fontSize = '0.8rem';
+      emptyP.style.color = '#6E665F';
+      emptyP.style.padding = '6px 4px';
+      emptyP.textContent = 'Tidak ada tugas pada filter ini.';
       groupDiv.appendChild(emptyP);
     } else {
       // Kelompokkan per Sub-Bagian
@@ -208,13 +226,13 @@ function createTaskCard(task) {
   let actionHtml = '';
   if (task.status === 'Belum') {
     actionHtml = `
-      <button type="button" class="btn-brutal btn-orange" onclick="changeTaskStatus('${task.id}', 'Proses')">
+      <button type="button" class="btn-soft btn-apricot" onclick="changeTaskStatus('${task.id}', 'Proses')">
         <i class="fa-solid fa-hand-pointer"></i> AMBIL
       </button>
     `;
   } else if (task.status === 'Proses') {
     actionHtml = `
-      <button type="button" class="btn-brutal btn-yellow" onclick="changeTaskStatus('${task.id}', 'Selesai')">
+      <button type="button" class="btn-soft btn-ochre" onclick="changeTaskStatus('${task.id}', 'Selesai')">
         <i class="fa-solid fa-check"></i> SELESAIKAN
       </button>
       <button type="button" class="btn-undo" onclick="changeTaskStatus('${task.id}', 'Belum')">
@@ -223,7 +241,7 @@ function createTaskCard(task) {
     `;
   } else {
     actionHtml = `
-      <span class="btn-brutal btn-mint" style="cursor:default;">
+      <span class="btn-soft btn-surface" style="cursor:default; box-shadow:none;">
         <i class="fa-solid fa-circle-check"></i> SELESAI
       </span>
       <button type="button" class="btn-undo" onclick="changeTaskStatus('${task.id}', 'Belum')">
@@ -260,7 +278,7 @@ async function changeTaskStatus(taskId, newStatus) {
 
   const finalPic = newStatus === 'Belum' ? '' : picName;
 
-  // Optimistic UI update agar terasa instan di HP
+  // Optimistic UI update
   const target = allTasks.find(t => t.id === taskId);
   if (target) {
     target.status = newStatus;
@@ -289,7 +307,7 @@ async function changeTaskStatus(taskId, newStatus) {
   }
 }
 
-// BUKA MODAL TAMBAH TUGAS DENGAN FASE OTOMATIS
+// BUKA MODAL TAMBAH TUGAS
 function openAddModal(defaultFase) {
   document.getElementById('selectFaseBaru').value = defaultFase;
   document.getElementById('inputJobdeskBaru').value = '';
